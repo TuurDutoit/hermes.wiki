@@ -21,6 +21,17 @@ The main namespace used by Hermes. All classes, utils, etc. are properties of th
 When using the bundled version in a `<script>` tag, this object will be put in the global scope as `Hermes`. When importing the main module, this object is exported, but all the functionality is divided in smaller modules that can be imported individually.
 
 
+### Hermes.frame (string|Window|\<iframe\> frame, [[ChildFrameOptions] options]) - [ChildFrame]
+**Alias**: `Hermes.open`
+
+**frame**: _string|Window|\<iframe\>_. The frame, or URL of the frame to open.  
+**options**: _[ChildFrameOptions]_. Option for this frame.  
+**_return_**: _[ChildFrame]_. The generated frame.
+
+Makes a new [`ChildFrame`] object. If `frame` is a string (URL), by default a new `Window` is created, but an `<iframe>` can be made instead by setting `type: "iframe"` in `options`. If `frame` is a `Window`, a [`WindowFrame`] is returned, if `frame` is a `<iframe>`, a [`iFrame`] is returned.  
+`options` is passed to the class constructor.
+
+
 ### Frame () : _class_
 **Virtual**
 
@@ -83,6 +94,7 @@ An options object passed to [`ParentFrame`]s.
 
 
 [Hermes]: #hermes--namespace
+[`Hermes.frame`]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
 [`Frame`]: #frame---class
 [Frame]: #frame---class
 [`ChildFrame`]: #childframe-stringiframe-url-childframeoptions-options--frame
