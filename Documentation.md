@@ -22,14 +22,6 @@ These two strategies can be used at the same time, on the same or different Fram
 The main namespace used by Hermes. All classes, utils, etc. are properties of this object.  
 When using the bundled version in a `<script>` tag, this object will be put in the global scope as `Hermes`. When importing the main module, this object is exported, but all the functionality is divided in smaller modules that can be imported individually.
 
-### ChildFrameOptions - _object_
-**Virtual**  
-An options object passed to [`ChildFrame`]s .
-
-### ParentFrameOptions - _object_
-**Virtual**  
-An options object passed to [`ParentFrame`]s.
-
 ### Frame () - _class_
 **Virtual**  
 A virtual class, only present in the docs, as a shortcut for "[`ChildFrame`] or [`ParentFrame`]", which are two separate things in the code.
@@ -43,6 +35,14 @@ The base class [`iFrame`] and [`WindowFrame`] inherit from. It should never be u
 
 ### ParentFrame ([window: parent], [[ParentFrameOptions] options]) - _class_
 
+### ChildFrameOptions - _object_
+**Virtual**  
+An options object passed to [`ChildFrame`]s .
+
+### ParentFrameOptions - _object_
+**Virtual**  
+An options object passed to [`ParentFrame`]s.
+
 
 
 
@@ -50,7 +50,7 @@ The base class [`iFrame`] and [`WindowFrame`] inherit from. It should never be u
 [ChildFrameOptions]: #childframeoptions---object
 [ParentFrameOptions]: #parentframeoptions---object
 [`Frame`]: #frame----class
-[`ChildFrame`]: #childframe---class
+[`ChildFrame`]: #childframe-stringiframe-url-childframeoptions-options---class
 [`iFrame`]: #iframe-iframe-frame-childframeoptions-options---class
 [`WindowFrame`]: #windowframe-window-frame-childframeoptions-options---class
 [`ParentFrame`]: #parentframe-window-parent-parentframeoptions-options---class
