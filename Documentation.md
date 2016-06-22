@@ -37,6 +37,12 @@ Makes a new [`ChildFrame`] object. If `frame` is a string (URL), by default a ne
 
 A virtual class, only present in the docs, as a shortcut for "[`ChildFrame`] or [`ParentFrame`]", which are two separate things in the code.
 
+A Frame must have the following methods and properties, but implementations vary depending on the subclass:
+* `#frame`
+* `#send()`
+* `#request()`, an alias for `send()`
+* `#on()`
+
 
 ### ChildFrame ([[ChildFrameOptions] options]) ~ [Frame]
 **options**: _[ChildFrameOptions], optional_. Options to be applied to this frame.  
@@ -97,13 +103,16 @@ An options object passed to [`ParentFrame`]s.
 [`Hermes.frame`]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
 [`Frame`]: #frame---class
 [Frame]: #frame---class
-[`ChildFrame`]: #childframe-stringiframe-url-childframeoptions-options--frame
-[ChildFrame]: #childframe-stringiframe-url-childframeoptions-options--frame
+[`ChildFrame`]: #childframe-childframeoptions-options--frame
+[ChildFrame]: #childframe-childframeoptions-options--frame
+[`ChildFrame#frame`]: #childframeframe--windowiframe
+[ChildFrame#frame]: #childframeframe--windowiframe
 [`ChildFrame#send`]: #childframesend-string-event-any-data-function-callback---
 [ChildFrame#send]: #childframesend-string-event-any-data-function-callback---
-[`iFrame`]: #iframe-iframe-frame-childframeoptions-options--childframe
-[`WindowFrame`]: #windowframe-window-frame-childframeoptions-options--childframe
-[WindowFrame]: #windowframe-window-frame-childframeoptions-options--childframe
+[`iFrame`]: #iframe-stringiframe-frame-childframeoptions-options--childframe
+[iFrame]: #iframe-stringiframe-frame-childframeoptions-options--childframe
+[`WindowFrame`]: #windowframe-stringwindow-frame-childframeoptions-options--childframe
+[WindowFrame]: #windowframe-stringwindow-frame-childframeoptions-options--childframe
 [`ParentFrame`]: #parentframe-window-parent-parentframeoptions-options--frame
 [ParentFrame]: #parentframe-window-parent-parentframeoptions-options--frame
 [ChildFrameOptions]: #childframeoptions--object
