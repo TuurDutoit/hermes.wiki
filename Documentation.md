@@ -18,39 +18,43 @@ These two strategies can be used at the same time, on the same or different Fram
 
 
 ## API
-### Hermes - _namespace_
+### Hermes : _namespace_
 The main namespace used by Hermes. All classes, utils, etc. are properties of this object.  
 When using the bundled version in a `<script>` tag, this object will be put in the global scope as `Hermes`. When importing the main module, this object is exported, but all the functionality is divided in smaller modules that can be imported individually.
 
-### Frame () - _class_
+### Frame () : _class_
 **Virtual**  
 A virtual class, only present in the docs, as a shortcut for "[`ChildFrame`] or [`ParentFrame`]", which are two separate things in the code.
 
-### ChildFrame (string|iframe url, [[ChildFrameOptions] options]) - _class_
+### ChildFrame (string|iframe url, [[ChildFrameOptions] options]) ~ [Frame]
 The base class [`iFrame`] and [`WindowFrame`] inherit from. It should never be used as-is, because it assumes some methods and properties are supplied by subclasses. You can use it to inherit from, but I don't really know why you would do that; [`iFrame`] and [`WindowFrame`] are probably better options.
 
-### iFrame (iframe frame, [[ChildFrameOptions] options]) - _class_
+### iFrame (iframe frame, [[ChildFrameOptions] options]) ~ [ChildFrame]
 
-### WindowFrame (Window frame, [[ChildFrameOptions] options]) - _class_
+### WindowFrame (Window frame, [[ChildFrameOptions] options]) ~ [ChildFrame]
 
-### ParentFrame ([window: parent], [[ParentFrameOptions] options]) - _class_
+### ParentFrame ([window: parent], [[ParentFrameOptions] options]) ~ [Frame]
 
-### ChildFrameOptions - _object_
+### ChildFrameOptions : _object_
 **Virtual**  
 An options object passed to [`ChildFrame`]s .
 
-### ParentFrameOptions - _object_
+### ParentFrameOptions : _object_
 **Virtual**  
 An options object passed to [`ParentFrame`]s.
 
 
 
 
-[Hermes]: #hermes---namespace
-[ChildFrameOptions]: #childframeoptions---object
-[ParentFrameOptions]: #parentframeoptions---object
-[`Frame`]: #frame----class
-[`ChildFrame`]: #childframe-stringiframe-url-childframeoptions-options---class
-[`iFrame`]: #iframe-iframe-frame-childframeoptions-options---class
-[`WindowFrame`]: #windowframe-window-frame-childframeoptions-options---class
-[`ParentFrame`]: #parentframe-window-parent-parentframeoptions-options---class
+[Hermes]: #hermes--namespace
+[`Frame`]: #frame---class
+[Frame]: #frame---class
+[`ChildFrame`]: #childframe-stringiframe-url-childframeoptions-options--frame
+[ChildFrame]: #childframe-stringiframe-url-childframeoptions-options--frame
+[`iFrame`]: #iframe-iframe-frame-childframeoptions-options--childframe
+[`WindowFrame`]: #windowframe-window-frame-childframeoptions-options--childframe
+[WindowFrame]: #windowframe-window-frame-childframeoptions-options--childframe
+[`ParentFrame`]: #parentframe-window-parent-parentframeoptions-options--frame
+[ParentFrame]: #parentframe-window-parent-parentframeoptions-options--frame
+[ChildFrameOptions]: #childframeoptions--object
+[ParentFrameOptions]: #parentframeoptions--object
