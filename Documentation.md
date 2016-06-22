@@ -4,6 +4,27 @@ Find the latest and greatest API docs for Hermes, right here!
 
 > **Note:** if you're looking for docs for older versions, check the history of this document. The whole wiki is in fact a git repo, and I tag every version I release. So, clone and find the right tag!
 
+## Contents
+* [Overview](#overview)
+* [Hermes (the main namespace)](#hermes)
+  - [Hermes]
+  - [Hermes.frame]
+  - [Frame]
+* [Child frames](#child-frames)
+  - [ChildFrame]
+  - [ChildFrame#frame]
+  - [ChildFrame#send] and [ChildFrame#request]
+  - [iFrame]
+  - [WindowFrame]
+* [Parent frames](#parent-frames)
+  - [ParentFrame]
+* [Events](#events)
+  - [EventEmitter]
+  - [Event]
+* [Options](#options)
+  - [ChildFrameOptions]
+  - [ParentFrameOptions]
+
 ## Overview
 Working with Hermes is really easy:  
 In the parent frame, you can open a new window (using `window.open()`) or register existing `<iframe>`s with `Hermes.frame()`.  
@@ -13,7 +34,7 @@ Hermes will now take care of delivering your messages, enforcing your permission
 
 
 
-## API
+## Hermes
 
 
 ### Hermes : _namespace_
@@ -43,6 +64,10 @@ A Frame must have the following methods and properties, but implementations vary
 * `#request()`, an alias for `send()`
 * `#on()`
 
+
+
+
+## Child frames
 
 ### ChildFrame ([[ChildFrameOptions] options]) ~ [Frame]
 **options**: _[ChildFrameOptions], optional_. Options to be applied to this frame.  
@@ -75,6 +100,10 @@ Uses `postMessage()` to deliver the message.
 See [`Event`] for more info about event handling.
 
 
+### ChildFrame#request (string: event, [any: data], function: callback) - .
+Alias for [`ChildFrame#send`].
+
+
 
 ### iFrame (string|iframe frame, [[ChildFrameOptions] options]) ~ [ChildFrame]
 
@@ -82,8 +111,29 @@ See [`Event`] for more info about event handling.
 ### WindowFrame (string|Window frame, [[ChildFrameOptions] options]) ~ [ChildFrame]
 
 
+
+
+## Parent frames
+
 ### ParentFrame ([window: parent], [[ParentFrameOptions] options]) ~ [Frame]
 
+
+
+
+
+
+## Events
+
+### EventEmitter () : _interface_
+
+
+### Event (string name, [any: data]) : _class_
+
+
+
+
+
+## Options
 
 ### ChildFrameOptions : _object_
 **Virtual**
@@ -99,21 +149,36 @@ An options object passed to [`ParentFrame`]s.
 
 
 
+[`Hermes`]: #hermes--namespace
 [Hermes]: #hermes--namespace
 [`Hermes.frame`]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
+[Hermes.frame]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
 [`Frame`]: #frame---class
 [Frame]: #frame---class
+
 [`ChildFrame`]: #childframe-childframeoptions-options--frame
 [ChildFrame]: #childframe-childframeoptions-options--frame
 [`ChildFrame#frame`]: #childframeframe--windowiframe
 [ChildFrame#frame]: #childframeframe--windowiframe
 [`ChildFrame#send`]: #childframesend-string-event-any-data-function-callback---
 [ChildFrame#send]: #childframesend-string-event-any-data-function-callback---
+[`ChildFrame#request`]: #childframerequest-string-event-any-data-function-callback---
+[ChildFrame#request]: #childframerequest-string-event-any-data-function-callback---
+
 [`iFrame`]: #iframe-stringiframe-frame-childframeoptions-options--childframe
 [iFrame]: #iframe-stringiframe-frame-childframeoptions-options--childframe
+
 [`WindowFrame`]: #windowframe-stringwindow-frame-childframeoptions-options--childframe
 [WindowFrame]: #windowframe-stringwindow-frame-childframeoptions-options--childframe
+
 [`ParentFrame`]: #parentframe-window-parent-parentframeoptions-options--frame
 [ParentFrame]: #parentframe-window-parent-parentframeoptions-options--frame
+
+[`EventEmitter`]: #eventemitter---interface
+[EventEmitter]: #eventemitter---interface
+
+[`Event`]: #event-string-name-any-data--class
+[Event]: #event-string-name-any-data--class
+
 [ChildFrameOptions]: #childframeoptions--object
 [ParentFrameOptions]: #parentframeoptions--object
