@@ -1,4 +1,4 @@
-##### What are you looking for?
+#### Quick Links
 
 * [Introduction](Introduction)
 * [Installation instructions](Installation)
