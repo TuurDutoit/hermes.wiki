@@ -26,7 +26,7 @@ When using the bundled version in a `<script>` tag, this object will be put in t
 **Virtual**  
 A virtual class, only present in the docs, as a shortcut for "[`ChildFrame`] or [`ParentFrame`]", which are two separate things in the code.
 
-### ChildFrame (string|iframe url, [[ChildFrameOption] options]) - _class_
+### ChildFrame (string|iframe url, [[ChildFrameOptions] options]) - _class_
 The base class [`iFrame`] and [`WindowFrame`] inherit from. It should never be used as-is, because it assumes some methods and properties are supplied by subclasses. You can use it to inherit from, but I don't really know why you would do that; [`iFrame`] and [`WindowFrame`] are probably better options.
 
 ### iFrame (iframe frame, [[ChildFrameOptions] options]) - _class_
