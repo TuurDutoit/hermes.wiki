@@ -9,6 +9,7 @@ Find the latest and greatest API docs for Hermes, right here!
 * [Hermes (the main namespace)](#hermes)
   - [Hermes]
   - [Hermes.frame]
+  - [Hermes.open]
   - [Frame]
 * [Child frames](#child-frames)
   - [ChildFrame]
@@ -54,7 +55,7 @@ When using the bundled version in a `<script>` tag, this object will be put in t
 
 
 ### Hermes.frame (string|Window|\<iframe\> frame, [[ChildFrameOptions] options]) - [ChildFrame]
-**Alias**: `Hermes.open`
+**Alias**: [`Hermes.open`]
 
 **frame**: _string|Window|\<iframe\>_. The frame, or URL of the frame to open.  
 **options**: _[ChildFrameOptions]_. Option for this frame.  
@@ -66,6 +67,14 @@ Makes a new [`ChildFrame`] object. If `frame` is a string (URL), by default a ne
 
 ### Hermes.open (string|Window|\<iframe\> frame, [[ChildFrameOptions] options]) - [ChildFrame]
 Alias for [`Hermes.frame`].
+
+
+### Hermes.parent ([[ParentFrameOptions] options]) - [ParentFrame]
+**options**: _[ParentFrameOptions]_. Options for the parent frame.  
+**_return_**: _[ParentFrame]_. The parent frame.
+
+Creates a [`ParentFrame`], used to communicate with the parent frame.
+
 
 
 ### Frame () ~ [EventEmitter]
@@ -102,7 +111,7 @@ The actual `Window` or `<iframe>` the events are sent to.
 
 
 ### ChildFrame#send (string: event, [any: data], function: callback) - .
-**Alias**: `ChildFrame#request`.
+**Alias**: [`ChildFrame#request`].
 
 **event**: _string_. The event to emit.  
 **data**: _any, optional_. Data to pass to the event listeners.  
@@ -111,7 +120,7 @@ The actual `Window` or `<iframe>` the events are sent to.
 
 **_callback ([any: response]) - undefined_**  
 **response**: _any, optional_. The response sent by the request handler, if any.  
-**_this_**: _ChildFrame_. The callback is run with this Frame as context.  
+**_this_**: _[ChildFrame]_. The callback is run with this Frame as context.  
 **_return_**: _undefined_.
 
 Emits the `event` event in the child frame, with some optional data. All listeners bound to this event in the child frame will be called and passed `data`. When all the event listeners have run, the response (if any) is sent back and passed to `callback`.  
@@ -248,6 +257,8 @@ An options object passed to [`ParentFrame`]s.
 [Hermes.frame]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
 [`Hermes.open`]: #hermesopen-stringwindowiframe-frame-childframeoptions-options---childframe
 [Hermes.open]: #hermesopen-stringwindowiframe-frame-childframeoptions-options---childframe
+[`Hermes.parent`]: #hermesparent-parentframeoptions-options---parentframe
+[Hermes.parent]: #hermesparent-parentframeoptions-options---parentframe
 [`Frame`]: #frame---eventemitter
 [Frame]: #frame---eventemitter
 
