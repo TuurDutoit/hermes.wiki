@@ -13,7 +13,8 @@ Find the latest and greatest API docs for Hermes, right here!
 * [Child frames](#child-frames)
   - [ChildFrame]
   - [ChildFrame#frame]
-  - [ChildFrame#send] and [ChildFrame#request]
+  - [ChildFrame#send]
+  - [ChildFrame#request]
   - [ChildFrame#resize]
   - [ChildFrame#width]
   - [ChildFrame#height]
@@ -24,14 +25,21 @@ Find the latest and greatest API docs for Hermes, right here!
 * [Events](#events)
   - [EventEmitter]
   - [Event]
+* [Permissions](#permissions)
+  - [Permissions]
+  - [Permission]
+  - [Standard permissions](#standard-permissions)
+    + [position](#position)
+    + [resize](#resize)
+    + [upgrade-http](#upgrade-http)
 * [Options](#options)
   - [ChildFrameOptions]
   - [ParentFrameOptions]
 
 ## Overview
 Working with Hermes is really easy:  
-In the parent frame, you can open a new window (using `window.open()`) or register existing `<iframe>`s with `Hermes.frame()`.  
-In the child frames, you use `Hermes.parent()` to communicate with the parent frame.  
+In the parent frame, you can open a new window (using `window.open()`) or register existing `<iframe>`s with [`Hermes.frame`].  
+In the child frames, you use [`Hermes.parent`] to communicate with the parent frame.  
 Hermes will now take care of delivering your messages, enforcing your permissions, resizing and other configuration you really don't want to take care of yourself.
 
 
@@ -56,7 +64,7 @@ Makes a new [`ChildFrame`] object. If `frame` is a string (URL), by default a ne
 `options` is passed to the class constructor.
 
 
-### Frame () : _class_
+### Frame () ~ [EventEmitter]
 **Virtual**
 
 A virtual class, only present in the docs, as a shortcut for "[`ChildFrame`] or [`ParentFrame`]", which are two separate things in the code.
@@ -83,6 +91,10 @@ The actual frame is not supplied by this constructor, but has to be set by subcl
 
 ### ChildFrame#frame : _Window|iframe_
 The actual `Window` or `<iframe>` the events are sent to.
+
+
+### ChildFrame#permissions : [Permissions]
+
 
 
 ### ChildFrame#send (string: event, [any: data], function: callback) - .
@@ -175,6 +187,41 @@ This method is provided by subclasses, so implementations can very, but the fing
 
 
 
+## Permissions
+
+### Permissions ([Iterable.[Permission]]) ~ _Set_
+A set of [`Permission`]s that can be added to a [`ChildFrame`].
+
+
+### Permission () ~ string
+**Virtual**
+
+A string representing a permission that can be added to a [`Permissions`] set. It's probably worth noting that [`Permission`]s are just regular strings; we just call them `Permission`s in the docs to make it very clear that they aren't just any string.  
+You can find a list of standard permissions below.
+
+
+### Standard Permissions
+This is a list of all the [`Permission`]s known by Hermes.  
+The individual strings are also available as constants on the [`Permission`] class: they are in all caps and dashes (`-`) replaced by underscores (`_`), e.g. `Hermes.Permission.UPGRADE_HTTP == "upgrade-http"`.
+
+#### position
+The `position` permission allows a [`ChildFrame`] to set its own position. By default, only the [`ParentFrame`] can set a [`ChildFrame`]'s position, but by adding this permission, the child can reposition itself.
+
+#### resize
+The `resize` permission allows a [`ChildFrame`] to resize itself. By default, only the [`ParentFrame`] can resize a [`ChildFrame`], but by adding this permission, the child can do so itself.
+
+#### upgrade-http
+** See also: [MDN on postMessage()](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)**
+
+Normally, a [`ChildFrame`] loaded over HTTP originally, must stay on HTTP. If its server upgrades its connection to HTTPS, the browser's security layer blocks all communication, because we pass the origin of the original URL (or the `origin` specified in the [`ChildFrameOptions`]) to all `postMessage()` calls; this contains `HTTP://`, which is incompatible with `HTTPS://`.
+
+If you add the `upgrade-http` permission to a [`ChildFrame`], Hermes will detect which protocol (HTTP or HTTPS) is used and pass the right one to `postMessage()`.  
+Note that the rest of the origin (hostname and port - if not the default HTTP(S) port) are still enforced.
+
+
+
+
+
 ## Options
 
 ### ChildFrameOptions : _object_
@@ -195,8 +242,8 @@ An options object passed to [`ParentFrame`]s.
 [Hermes]: #hermes--namespace
 [`Hermes.frame`]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
 [Hermes.frame]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
-[`Frame`]: #frame---class
-[Frame]: #frame---class
+[`Frame`]: #frame---eventemitter
+[Frame]: #frame---eventemitter
 
 [`ChildFrame`]: #childframe-childframeoptions-options--frame
 [ChildFrame]: #childframe-childframeoptions-options--frame
@@ -228,5 +275,19 @@ An options object passed to [`ParentFrame`]s.
 [`Event`]: #event-string-name-any-data--class
 [Event]: #event-string-name-any-data--class
 
+[`Permissions`]: #permissions-iterablepermission--set
+[Permissions]: #permissions-iterablepermission--set
+[`Permission`]: #permission---string
+[Permission]: #permission---string
+[`Permission:position`]: #position
+[Permission:position]: #position
+[`Permission:resize`]: #resize
+[Permission:resize]: #resize
+[`Permission:upgrade-http`]: #upgrade-http
+[Permission:upgrade-http]: #upgrade-http
+
+
+[`ChildFrameOptions`]: #childframeoptions--object
 [ChildFrameOptions]: #childframeoptions--object
+[`ParentFrameOptions`]: #parentframeoptions--object
 [ParentFrameOptions]: #parentframeoptions--object
