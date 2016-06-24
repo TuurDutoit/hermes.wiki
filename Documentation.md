@@ -64,6 +64,10 @@ Makes a new [`ChildFrame`] object. If `frame` is a string (URL), by default a ne
 `options` is passed to the class constructor.
 
 
+### Hermes.open (string|Window|\<iframe\> frame, [[ChildFrameOptions] options]) - [ChildFrame]
+Alias for [`Hermes.frame`].
+
+
 ### Frame () ~ [EventEmitter]
 **Virtual**
 
@@ -242,6 +246,8 @@ An options object passed to [`ParentFrame`]s.
 [Hermes]: #hermes--namespace
 [`Hermes.frame`]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
 [Hermes.frame]: #hermesframe-stringwindowiframe-frame-childframeoptions-options---childframe
+[`Hermes.open`]: #hermesopen-stringwindowiframe-frame-childframeoptions-options---childframe
+[Hermes.open]: #hermesopen-stringwindowiframe-frame-childframeoptions-options---childframe
 [`Frame`]: #frame---eventemitter
 [Frame]: #frame---eventemitter
 
