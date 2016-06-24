@@ -14,6 +14,9 @@ Find the latest and greatest API docs for Hermes, right here!
   - [ChildFrame]
   - [ChildFrame#frame]
   - [ChildFrame#send] and [ChildFrame#request]
+  - [ChildFrame#resize]
+  - [ChildFrame#width]
+  - [ChildFrame#height]
   - [iFrame]
   - [WindowFrame]
 * [Parent frames](#parent-frames)
@@ -104,6 +107,45 @@ See [`Event`] for more info about event handling.
 Alias for [`ChildFrame#send`].
 
 
+### ChildFrame#resize (number?: width, number?: height) - .
+**Virtual**
+
+**width**: _number|null_. The new width of the frame.  
+**height**: _number|null_. The new height of the frame.
+
+Resizes the frame to (`width`, `height`). If either one is not a number, no resizing will applied in that direction, e.g. if `width` is `null` and `height` is `150`, the height of the frame will be changed to `150px` and the width will be left as-is.
+
+This method is provided by subclasses, so implementations can very, but the fingerprint stays the same.
+
+
+### ChildFrame#width ([number: width]) - _this|number_
+**Virtual**
+
+**width**: _number, optional_. The new width of the frame.  
+**_return_**: _this_. For chaining, if `width` is a number.  
+**_return_**: _number_. The width of the frame, if `width` is not a number.
+
+* If `width` is a number: sets the width of the frame to `width` and returns `this`.
+* If `width` is not a number: returns the width of the frame.
+ 
+This method is provided by subclasses, so implementations can very, but the fingerprint stays the same.
+
+
+### ChildFrame#height ([number: height]) - _this|number_
+**Virtual**
+
+**height**: _number, optional_. The new height of the frame.  
+**_return_**: _this_. For chaining, if `height` is a number.  
+**_return_**: _number_. The height of the frame, if `height` is not a number.
+
+* If `height` is a number: sets the height of the frame to `height` and returns `this`.
+* If `height` is not a number: returns the height of the frame.
+ 
+This method is provided by subclasses, so implementations can very, but the fingerprint stays the same.
+
+
+
+
 
 ### iFrame (string|iframe frame, [[ChildFrameOptions] options]) ~ [ChildFrame]
 
@@ -164,6 +206,12 @@ An options object passed to [`ParentFrame`]s.
 [ChildFrame#send]: #childframesend-string-event-any-data-function-callback---
 [`ChildFrame#request`]: #childframerequest-string-event-any-data-function-callback---
 [ChildFrame#request]: #childframerequest-string-event-any-data-function-callback---
+[`ChildFrame#resize`]: #childframeresize-number-width-number-height---
+[ChildFrame#resize]: #childframeresize-number-width-number-height---
+[`ChildFrame#width`]: #childframewidth-number-width---thisnumber
+[ChildFrame#width]: #childframewidth-number-width---thisnumber
+[`ChildFrame#height`]: #childframeheight-number-height---thisnumber
+[ChildFrame#height]: #childframeheight-number-height---thisnumber
 
 [`iFrame`]: #iframe-stringiframe-frame-childframeoptions-options--childframe
 [iFrame]: #iframe-stringiframe-frame-childframeoptions-options--childframe
