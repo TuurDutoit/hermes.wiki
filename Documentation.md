@@ -204,7 +204,9 @@ This method is provided by subclasses, so implementations can very, but the fing
 ## Permissions
 
 ### Permissions ([Iterable.[Permission]]) ~ _Set_
-A set of [`Permission`]s that can be added to a [`ChildFrame`].
+**See also: [Set on MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)**
+
+A set of [`Permission`]s that can be added to a [`ChildFrame`]. Inherits from the ES6 `Set` class, which includes `add`, `delete` and `has` methods and doesn't add values twice.
 
 
 ### Permission () ~ string
@@ -225,7 +227,7 @@ The `position` permission allows a [`ChildFrame`] to set its own position. By de
 The `resize` permission allows a [`ChildFrame`] to resize itself. By default, only the [`ParentFrame`] can resize a [`ChildFrame`], but by adding this permission, the child can do so itself.
 
 #### upgrade-http
-** See also: [MDN on postMessage()](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)**
+** See also: [postMessage() on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)**
 
 Normally, a [`ChildFrame`] loaded over HTTP originally, must stay on HTTP. If its server upgrades its connection to HTTPS, the browser's security layer blocks all communication, because we pass the origin of the original URL (or the `origin` specified in the [`ChildFrameOptions`]) to all `postMessage()` calls; this contains `HTTP://`, which is incompatible with `HTTPS://`.
 
