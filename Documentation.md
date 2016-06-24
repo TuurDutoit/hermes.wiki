@@ -10,6 +10,7 @@ Find the latest and greatest API docs for Hermes, right here!
   - [Hermes]
   - [Hermes.frame]
   - [Hermes.open]
+  - [Hermes.parent]
   - [Frame]
 * [Child frames](#child-frames)
   - [ChildFrame]
